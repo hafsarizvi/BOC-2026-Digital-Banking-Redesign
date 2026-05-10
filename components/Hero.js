@@ -4,168 +4,125 @@ import { useLang } from './LanguageContext'
 
 export default function Hero() {
   const { t } = useLang()
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    setTimeout(() => setVisible(true), 100)
-  }, [])
+  const [vis, setVis] = useState(false)
+  useEffect(() => { setTimeout(() => setVis(true), 100) }, [])
 
   return (
-    <section id="home" style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      padding: '120px 32px 80px',
-      position: 'relative',
-      overflow: 'hidden',
+    <section id="home" className="hero-bg" style={{
+      minHeight: '100vh', display: 'flex', alignItems: 'center',
+      padding: '120px 40px 80px', position: 'relative', overflow: 'hidden',
     }}>
-      {/* Decorative orbs */}
-      <div style={{
-        position: 'absolute', top: '15%', left: '5%',
-        width: 500, height: 500, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute', bottom: '10%', right: '8%',
-        width: 400, height: 400, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(59,123,246,0.1) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      {/* Rotating ring */}
-      <div style={{
-        position: 'absolute', top: '50%', right: '12%',
-        width: 300, height: 300,
-        border: '1px solid rgba(201,168,76,0.15)',
-        borderRadius: '50%',
-        transform: 'translateY(-50%)',
-      }} className="animate-spin-slow" />
-      <div style={{
-        position: 'absolute', top: '50%', right: '10%',
+      {/* Decorative ring */}
+      <div className="animate-spin-slow" style={{
+        position: 'absolute', top: '50%', right: '6%',
         width: 360, height: 360,
-        border: '1px dashed rgba(201,168,76,0.08)',
-        borderRadius: '50%',
-        transform: 'translateY(-50%)',
-      }} className="animate-spin-slow" style2={{ animationDirection: 'reverse' }} />
+        border: '1px solid rgba(255,205,0,0.2)',
+        borderRadius: '50%', transform: 'translateY(-50%)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', top: '50%', right: '4%',
+        width: 430, height: 430,
+        border: '1px dashed rgba(255,205,0,0.1)',
+        borderRadius: '50%', transform: 'translateY(-50%)',
+        pointerEvents: 'none',
+      }} />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', gap: 60 }}>
-        {/* Left content */}
-        <div style={{ flex: 1, opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateY(40px)', transition: 'all 0.8s ease' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', gap: 60, flexWrap: 'wrap' }}>
+        {/* Left */}
+        <div style={{ flex: 1, minWidth: 300, opacity: vis?1:0, transform: vis?'none':'translateY(32px)', transition: 'all 0.8s ease' }}>
           {/* Tag */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            background: 'rgba(201,168,76,0.1)',
-            border: '1px solid rgba(201,168,76,0.3)',
-            borderRadius: 50, padding: '6px 16px',
-            marginBottom: 32,
-          }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C9A84C', display: 'inline-block' }} className="animate-pulse-glow" />
-            <span style={{ fontSize: 13, color: '#C9A84C', fontWeight: 500 }}>{t.hero_tag}</span>
+          <div className="section-tag">
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--boc-yellow)', display: 'inline-block' }}/>
+            {t.hero_tag}
           </div>
 
-          {/* Headline */}
-          <h1 style={{ fontSize: 'clamp(52px, 7vw, 88px)', lineHeight: 1.0, fontWeight: 800, marginBottom: 24 }}>
-            <span style={{ display: 'block', color: '#F0EDE6' }}>{t.hero_h1_1}</span>
-            <span className="gradient-text" style={{ display: 'block' }}>{t.hero_h1_2}</span>
-            <span style={{ display: 'block', color: '#F0EDE6' }}>{t.hero_h1_3}</span>
+          <h1 style={{ fontSize: 'clamp(44px,6.5vw,80px)', fontWeight: 800, marginBottom: 24, lineHeight: 1.0 }}>
+            <span style={{ display: 'block', color: 'var(--text-primary)' }}>{t.hero_h1_1}</span>
+            <span style={{ display: 'block', color: 'var(--boc-yellow-dark)', WebkitTextStroke: '1px var(--boc-yellow-dark)' }}>{t.hero_h1_2}</span>
+            <span style={{ display: 'block', color: 'var(--text-primary)' }}>{t.hero_h1_3}</span>
           </h1>
 
-          <p style={{ fontSize: 18, color: '#8A93A8', lineHeight: 1.7, maxWidth: 480, marginBottom: 40 }}>
+          <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 500, marginBottom: 36 }}>
             {t.hero_sub}
           </p>
 
-          {/* Buttons */}
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 48 }}>
-            <a href="#features" className="btn-shimmer" style={{ padding: '14px 32px', fontSize: 15, textDecoration: 'none', display: 'inline-block' }}>
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 44 }}>
+            <a href="#features" className="btn-boc" style={{ padding: '15px 34px', textDecoration: 'none', display: 'inline-block', fontSize: 15 }}>
               {t.hero_btn1}
             </a>
-            <a href="#showcase" style={{
-              padding: '14px 32px', fontSize: 15, borderRadius: 50, border: '1px solid rgba(255,255,255,0.15)',
-              color: '#F0EDE6', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
-              background: 'rgba(255,255,255,0.04)', transition: 'all 0.2s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(201,168,76,0.4)'}
-            onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'}
-            >
+            <a href="#showcase" className="btn-outline" style={{ padding: '15px 34px', textDecoration: 'none', display: 'inline-block', fontSize: 15 }}>
               ▶ {t.hero_btn2}
             </a>
           </div>
 
           {/* Badges */}
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {[
-              { label: t.hero_badge1, color: '#C9A84C', bg: 'rgba(201,168,76,0.1)' },
-              { label: t.hero_badge2, color: '#00C9A7', bg: 'rgba(0,201,167,0.1)' },
-              { label: t.hero_badge3, color: '#3B7BF6', bg: 'rgba(59,123,246,0.1)' },
+              { label: t.hero_badge1, color: '#8A6A00', bg: 'var(--boc-yellow-pale)', border: 'rgba(255,205,0,0.5)' },
+              { label: t.hero_badge2, color: '#1A5C35', bg: '#EDFBF3', border: 'rgba(26,127,75,0.3)' },
+              { label: t.hero_badge3, color: '#0D4A9E', bg: '#EBF3FF', border: 'rgba(21,101,192,0.3)' },
             ].map(b => (
               <span key={b.label} style={{
-                padding: '8px 16px', borderRadius: 50, fontSize: 13, fontWeight: 600,
-                color: b.color, background: b.bg,
-                border: `1px solid ${b.color}30`,
+                padding: '8px 18px', borderRadius: 50, fontSize: 13, fontWeight: 600,
+                color: b.color, background: b.bg, border: `1px solid ${b.border}`,
               }}>{b.label}</span>
             ))}
           </div>
         </div>
 
         {/* Right — Phone mockup */}
-        <div style={{
-          flex: '0 0 auto',
-          opacity: visible ? 1 : 0,
-          transform: visible ? 'none' : 'translateY(40px)',
-          transition: 'all 0.8s ease 0.2s',
-        }} className="animate-float">
-          <div className="phone-frame glow-gold" style={{ width: 280, height: 560, padding: 20 }}>
+        <div style={{ flex: '0 0 auto', opacity: vis?1:0, transform: vis?'none':'translateY(32px)', transition: 'all 0.8s ease 0.2s' }} className="animate-float">
+          <div className="phone-frame" style={{ width: 270, height: 555, padding: 18 }}>
             {/* Status bar */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20, paddingTop: 16 }}>
-              <span style={{ fontSize: 12, color: '#8A93A8' }}>9:41</span>
-              <span style={{ fontSize: 12, color: '#8A93A8' }}>●●●</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 16, marginBottom: 18 }}>
+              <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>9:41</span>
+              <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>●●● 100%</span>
+            </div>
+
+            {/* BOC badge */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18 }}>
+              <div style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--boc-yellow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, color: '#0D1B2A', fontFamily: 'Syne,sans-serif', fontSize: 14 }}>B</div>
+              <span style={{ fontSize: 13, color: 'white', fontWeight: 600 }}>BOC Digital</span>
             </div>
 
             {/* Greeting */}
-            <div style={{ marginBottom: 20 }}>
-              <p style={{ color: '#8A93A8', fontSize: 12 }}>Good morning,</p>
-              <p style={{ color: '#F0EDE6', fontSize: 18, fontWeight: 700, fontFamily: 'Syne, sans-serif' }}>Kumara Silva 👋</p>
+            <div style={{ marginBottom: 16 }}>
+              <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>Ayubowan / ආයුබෝවන්</p>
+              <p style={{ color: 'white', fontSize: 17, fontWeight: 700, fontFamily: 'Syne,sans-serif' }}>Kumara Silva 🙏</p>
             </div>
 
             {/* Balance card */}
-            <div style={{
-              background: 'linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05))',
-              border: '1px solid rgba(201,168,76,0.25)',
-              borderRadius: 20, padding: '20px 18px', marginBottom: 16,
-            }}>
-              <p style={{ fontSize: 11, color: '#8A93A8', marginBottom: 4 }}>Total Balance</p>
-              <p style={{ fontSize: 28, fontWeight: 800, color: '#F0EDE6', fontFamily: 'Syne, sans-serif' }}>Rs 485,200</p>
-              <p style={{ fontSize: 11, color: '#00C9A7', marginTop: 4 }}>↑ +2.4% this month</p>
+            <div style={{ background: 'var(--boc-yellow)', borderRadius: 18, padding: '18px 16px', marginBottom: 14 }}>
+              <p style={{ fontSize: 10, color: 'rgba(13,27,42,0.6)', marginBottom: 3 }}>Total Balance</p>
+              <p style={{ fontSize: 26, fontWeight: 800, color: 'var(--boc-navy)', fontFamily: 'Syne,sans-serif' }}>Rs 485,200</p>
+              <p style={{ fontSize: 10, color: 'var(--green)', marginTop: 4, fontWeight: 600 }}>↑ +2.4% this month</p>
             </div>
 
             {/* Quick actions */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16 }}>
-              {['Transfer', 'Pay Bills', 'QR Pay', 'Savings'].map((action, i) => (
-                <div key={action} style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: 12, padding: '12px 10px',
-                  textAlign: 'center', cursor: 'pointer',
-                  transition: 'all 0.2s',
-                }}>
-                  <div style={{ fontSize: 18, marginBottom: 4 }}>
-                    {['💸', '🧾', '📱', '💰'][i]}
-                  </div>
-                  <p style={{ fontSize: 10, color: '#8A93A8' }}>{action}</p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 14 }}>
+              {[
+                { label:'Transfer', icon:'💸' },
+                { label:'Pay Bills', icon:'🧾' },
+                { label:'QR Pay', icon:'📱' },
+                { label:'Savings', icon:'💰' },
+              ].map(a => (
+                <div key={a.label} style={{ background: 'rgba(255,255,255,0.08)', borderRadius: 10, padding: '10px 8px', textAlign: 'center', cursor: 'pointer' }}>
+                  <div style={{ fontSize: 16, marginBottom: 3 }}>{a.icon}</div>
+                  <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.6)' }}>{a.label}</p>
                 </div>
               ))}
             </div>
 
-            {/* Recent transaction */}
-            <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 12 }}>
-              <p style={{ fontSize: 11, color: '#8A93A8', marginBottom: 8 }}>Recent</p>
+            {/* Recent */}
+            <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 10 }}>
+              <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', marginBottom: 8 }}>Recent</p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(0,201,167,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>⚡</div>
+                  <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'rgba(255,205,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>⚡</div>
                   <div>
-                    <p style={{ fontSize: 11, color: '#F0EDE6' }}>CEB Payment</p>
-                    <p style={{ fontSize: 10, color: '#8A93A8' }}>Today</p>
+                    <p style={{ fontSize: 11, color: 'white' }}>CEB Payment</p>
+                    <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)' }}>Today</p>
                   </div>
                 </div>
                 <p style={{ fontSize: 12, color: '#FF6B6B', fontWeight: 600 }}>-Rs 3,200</p>

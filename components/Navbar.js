@@ -5,66 +5,65 @@ import { useLang } from './LanguageContext'
 export default function Navbar() {
   const { lang, setLang, t } = useLang()
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    const fn = () => setScrolled(window.scrollY > 30)
+    window.addEventListener('scroll', fn)
+    return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  return (
-    <nav style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 500,
-      padding: '16px 32px',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      transition: 'all 0.3s',
-      background: scrolled ? 'rgba(10,15,30,0.92)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(201,168,76,0.15)' : 'none',
-    }}>
-      {/* Logo */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div style={{
-          width: 36, height: 36, borderRadius: 10,
-          background: 'linear-gradient(135deg, #C9A84C, #E8C97A)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: 'Syne, sans-serif', fontWeight: 800, color: '#0A0F1E', fontSize: 16
-        }}>B</div>
-        <span style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 18, color: '#F0EDE6' }}>
-          BOC <span style={{ color: '#C9A84C' }}>2026</span>
-        </span>
-      </div>
+  const links = [
+    { label: t.nav_home,     href: '#home' },
+    { label: t.nav_features, href: '#features' },
+    { label: t.nav_people,   href: '#people' },
+    { label: t.nav_showcase, href: '#showcase' },
+    { label: t.nav_ai,       href: '#ai' },
+  ]
 
-      {/* Desktop Nav */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 32 }} className="desktop-nav">
-        {[
-          { label: t.nav_home, href: '#home' },
-          { label: t.nav_features, href: '#features' },
-          { label: t.nav_showcase, href: '#showcase' },
-          { label: t.nav_ai, href: '#ai' },
-        ].map(item => (
-          <a key={item.href} href={item.href} style={{
-            color: '#8A93A8', fontSize: 14, fontWeight: 500,
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      {/* BOC Logo */}
+      <a href="#home" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+        <div style={{
+          width: 42, height: 42, borderRadius: 10,
+          background: 'var(--boc-yellow)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: 'Syne, sans-serif', fontWeight: 800,
+          color: 'var(--boc-navy)', fontSize: 20,
+          boxShadow: '0 2px 8px rgba(255,205,0,0.4)',
+        }}>B</div>
+        <div>
+          <span style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 16, color: 'var(--text-primary)' }}>
+            Bank of Ceylon
+          </span>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 500, marginTop: -2 }}>2026 Vision</div>
+        </div>
+      </a>
+
+      {/* Links */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+        {links.map(l => (
+          <a key={l.href} href={l.href} style={{
+            color: 'var(--text-secondary)', fontSize: 14, fontWeight: 500,
             textDecoration: 'none', transition: 'color 0.2s',
           }}
-          onMouseEnter={e => e.target.style.color = '#C9A84C'}
-          onMouseLeave={e => e.target.style.color = '#8A93A8'}
-          >{item.label}</a>
+          onMouseEnter={e => e.target.style.color = 'var(--boc-navy)'}
+          onMouseLeave={e => e.target.style.color = 'var(--text-secondary)'}
+          >{l.label}</a>
         ))}
       </div>
 
       {/* Right side */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         {/* Language switcher */}
         <div style={{ display: 'flex', gap: 4 }}>
-          {['en', 'si', 'ta'].map(l => (
-            <button key={l} onClick={() => setLang(l)} className={`lang-btn ${lang === l ? 'active' : ''}`}>
-              {l === 'en' ? 'EN' : l === 'si' ? 'සිං' : 'தமி'}
+          {[{ code:'en', label:'EN' },{ code:'si', label:'සිං' },{ code:'ta', label:'தமி' }].map(l => (
+            <button key={l.code} onClick={() => setLang(l.code)} className={`lang-btn ${lang === l.code ? 'active' : ''}`}>
+              {l.label}
             </button>
           ))}
         </div>
-        <a href="#showcase" className="btn-shimmer" style={{ padding: '10px 22px', fontSize: 13, textDecoration: 'none', display: 'inline-block' }}>
+        <a href="#showcase" className="btn-boc" style={{ padding: '10px 22px', textDecoration: 'none', display: 'inline-block', marginLeft: 8 }}>
           {t.nav_cta}
         </a>
       </div>
